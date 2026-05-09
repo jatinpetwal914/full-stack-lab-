@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>String & Number Processor</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+        section { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+        input { padding: 8px; margin-right: 10px; }
+        button { padding: 8px 15px; cursor: pointer; }
+        .result { font-weight: bold; color: #2c3e50; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <h2>JavaScript Logic Tasks</h2>
+
+    <section>
+        <h3>1. Find Leftmost Vowel Position</h3>
+        <input type="text" id="stringInput" placeholder="Enter a string...">
+        <button onclick="findVowel()">Find Position</button>
+        <div class="result" id="vowelResult"></div>
+    </section>
+
+    <section>
+        <h3>2. Reverse a Number</h3>
+        <input type="number" id="numberInput" placeholder="Enter a number...">
+        <button onclick="reverseNum()">Reverse</button>
+        <div class="result" id="reverseResult"></div>
+    </section>
+
+    <script>
+        
+        function findVowel() {
+            const str = document.getElementById('stringInput').value;
+            const vowels = "aeiouAEIOU";
+            let position = -1;
+
+            for (let i = 0; i < str.length; i++) {
+                if (vowels.indexOf(str[i]) !== -1) {
+                    position = i; 
+                    break;
+                }
+            }
+
+            const display = position === -1 
+                ? "No vowels found." 
+                : "The leftmost vowel is at position: " + position;
+            
+            document.getElementById('vowelResult').innerText = display;
+        }
+
+        function reverseNum() {
+            const num = document.getElementById('numberInput').value;
+            if (num == "") {
+                document.getElementById('reverseResult').innerText = "Please enter a number.";
+                return;
+            }
+
+            const reversed = num.toString().split('').reverse().join('');
+            
+            document.getElementById('reverseResult').innerText = "Reversed Number: " + reversed;
+        }
+    </script>
+
+</body>
+</html>
+
+parameter : A string
+output : the posutuuib in the string of the string of the left most vowel
+
+b. parameter : A number 
+output : the reverse of the number, using html and js code

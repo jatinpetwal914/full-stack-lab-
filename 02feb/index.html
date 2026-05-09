@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Links Effect and Layouts</title>
+    <style> 
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            padding: 40px;
+            background-color: #e2e5e8;
+        }
+
+        /* --- Transition Section --- */
+        .transition-container {
+            display: flex;
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .transition-box {
+            width: 150px;
+            height: 150px;
+            background-color: #4facfe;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            
+            /* The Magic: gradual change over 0.5 seconds */
+            transition: background-color 0.5s, transform 0.5s, border-radius 0.5s;
+        }
+
+        /* The "New Style" triggered on hover */
+        .transition-box:hover {
+            background-color: #00f2fe;
+            transform: scale(1.1) rotate(10deg);
+            border-radius: 50%;
+            box-shadow: 0px 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Existing Styles */
+        .box {
+            width: 280px;
+            height: 100px;
+            margin: 20px 0; 
+            background-color: rgb(132, 210, 184);
+            box-shadow: 5px 5px 15px rgba(154, 90, 214, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+        a:link, a:visited {
+            background-color: #e0f2fe;
+            color: rgb(231, 120, 120);
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: all 0.4s ease; 
+            display: inline-block;
+        }
+
+        a:hover {
+            color: white;
+            background-color: rgb(122, 122, 219);
+            transform: translateY(-5px); 
+        }
+
+        .newspaper {
+            background-color: #ffffff;
+            column-count: 3; 
+            column-gap: 30px;
+            column-rule: 1px solid #ccc; 
+            padding: 20px;
+            border: 1px solid #eee;
+        }
+
+        div.fixed{
+            width: 200px;
+            height: 150px;
+            background-color: lightcoral;
+        }
+        div.rotation{
+            background-color: rgb(241, 147, 147);
+            transform: rotate(180deg);
+            transition: width 2s;
+            
+        }
+        div:hover{
+            width: 300px;
+            height: 200px;
+            background-color: lightgreen;
+            transform: rotate(0deg);
+            transition: width 2s, height 2s, background-color 2s, transform 2s;
+
+        }
+        div::highlight{
+            background-color: yellow;
+            
+        }
+
+        div.absolute{
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            width: 200px;
+            height: 150px;
+            background-color: lightblue;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <h2>Transition Effect (Hover Me)</h2>
+    <div class="transition-container">
+        <div class="transition-box">Smooth Morph</div>
+        <div class="transition-box" style="background-color: #f093fb;">Color Shift</div>
+    </div>
+
+    <hr>
+
+    <div class="box">Box with Shadow</div>
+    
+    <h1>
+        <a href="https://stdhub.site" target="_blank">STUDENT HUB</a>
+    </h1>
+
+    <div class="newspaper">
+        <p>By using the <code>transition</code> property, we tell the browser to animate the change rather than switching styles instantly. This creates a much more professional user experience.</p>
+        <p>This layout uses <b>CSS Multi-columns</b> to automatically flow text, which is perfect for blog summaries or actual news snippets.</p>
+    </div>
+
+    <br>
+    <br>
+    <div class ="rotation">
+    <h3>helow this is rotate method - and i am rotating</h3>
+        </div>
+
+    <div>
+        <h3>helow this is fixed method - and i am not rotating
+
+            6. Create a web page to show fixed background image (this image will not scroll with the
+rest of the page).
+7. Create a web page to position a background image and repeat the image horizontally
+or vertically.
+8. Create an HTML page to demonstrate all types of CSS position properties (static, relative,
+absolute, fixed, and sticky)
+</h3>
+        <div class ="fixed"></div>
+    </div>
+</body>
+</html>

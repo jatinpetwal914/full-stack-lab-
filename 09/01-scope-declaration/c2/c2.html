@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Scope, Logic, and Validation</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f0f0f0; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { color: #66adeb; text-align: center; }
+        .section { border-top: 1px solid #ddd; margin-top: 20px; padding-top: 10px; }
+        .result { font-weight: bold; color: #2c3e50; }
+        input { padding: 8px; width: 250px; border: 1px solid #ccc; border-radius: 4px; }
+        button { padding: 8px 15px; background: #66adeb; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>JavaScript Demonstration</h1>
+
+        <div class="section">
+            <h3>1. Second Largest Number (No Arrays)</h3>
+            <p id="numbers-display"></p>
+            <p class="result" id="second-largest-display"></p>
+        </div>
+
+        <div class="section">
+            <h3>2. Credit Card Validator</h3>
+            <input type="text" id="cc-input" placeholder="Enter card number...">
+            <button onclick="validateCard()">Validate</button>
+            <p class="result" id="validation-result"></p>
+        </div>
+    </div>
+
+    <script>
+        {
+            // --- SCOPE DEMONSTRATION ---
+            function outerFunction() {
+                var a = 10; 
+                let b = 20; 
+                const c = 30;
+
+                // --- LOGIC: SECOND LARGEST (No Array) ---
+                const n1 = 15, n2 = 42, n3 = 7, n4 = 89;
+                let max, secondMax;
+
+                // Compare first two
+                if (n1 > n2) { max = n1; secondMax = n2; } 
+                else { max = n2; secondMax = n1; }
+
+                // Check n3
+                if (n3 > max) { secondMax = max; max = n3; } 
+                else if (n3 > secondMax) { secondMax = n3; }
+
+                // Check n4
+                if (n4 > max) { secondMax = max; max = n4; } 
+                else if (n4 > secondMax) { secondMax = n4; }
+
+                // Display logic results
+                window.onload = function() {
+                    document.getElementById('numbers-display').innerText = `Numbers: ${n1}, ${n2}, ${n3}, ${n4}`;
+                    document.getElementById('second-largest-display').innerText = `Second Largest: ${secondMax}`;
+                };
+            }
+            outerFunction();
+        }
+
+        // --- CREDIT CARD VALIDATION LOGIC ---
+        function validateCard() {
+            const cardNum = document.getElementById('cc-input').value.trim();
+            const len = cardNum.length;
+            const prefix1 = cardNum.substring(0, 1);
+            const prefix2 = parseInt(cardNum.substring(0, 2));
+            let resultText = "Invalid Card";
+
+            // 1. Master Card: Prefix 51-55, Length 16
+            if (len === 16 && prefix2 >= 51 && prefix2 <= 55) {
+                resultText = "Valid Master Card";
+            }
+            // 2. Visa: Prefix 4, Length 13 or 16
+            else if ((len === 13 || len === 16) && prefix1 === "4") {
+                resultText = "Valid Visa Card";
+            }
+            // 3. American Express: Prefix 34 or 37, Length 15
+            else if (len === 15 && (prefix2 === 34 || prefix2 === 37)) {
+                resultText = "Valid American Express";
+            }
+
+            document.getElementById('validation-result').innerText = resultText;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>validate the card</title>
+    <script>
+        function validateCard() {
+            var cardNumber = document.getElementById('cardNumber').value;
+            var cardType;
+            var result = document.getElementById("result");
+
+            // LOGIC FROM YOUR IMAGE
+            if (/^5[1-5]/.test(cardNumber) && cardNumber.length == 16) {
+                cardType = 'Master Card';
+            } 
+            else if (/^4/.test(cardNumber) && (cardNumber.length == 13 || cardNumber.length == 16)) {
+                cardType = 'Visa';
+            } 
+            else if (/^3[47]/.test(cardNumber) && cardNumber.length == 15) {
+                cardType = 'American Express';
+            } 
+            else {
+                alert('Invalid card number!');
+                result.textContent = "Invalid Card Number";
+                result.style.color = "red";
+                return false;
+            }
+
+            // If valid, show the result on the page
+            result.textContent = "Valid " + cardType;
+            result.style.color = "green";
+        }
+    </script>
+    <style>
+        /* Keeping your original button style */
+        button {
+            width: 20%;
+            padding: 8px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 67px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .card-panel {
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+        input {
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card-panel">
+        <h1>Credit Card Validator</h1>
+        <input type="text" id="cardNumber" placeholder="Enter card number...">
+        <button onclick="validateCard()">Validate</button>
+        <p id="result"></p>
+    </div>
+</body>
+</html>

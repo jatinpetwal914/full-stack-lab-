@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scope and Logic Demo</title>
+    <script>
+        // Wrapped in an IIFE or block to maintain your structure
+        
+        
+        // very importent to know // if they are not declared before usign them then the js set them as global variable and it will create problem in large codebase as they can be accessed and modified from anywhere in the code.
+
+        {
+            console.log("This is a demonstration of scope declaration in JavaScript.");
+
+        //     function outerFunction() {
+        //         var outerVariable = "I am from the outer function.";
+
+        //         function innerFunction() {
+        //             var innerVariable = "I am from the inner function.";
+        //             console.log(outerVariable); 
+        //             console.log(innerVariable); 
+        //         }
+
+        //         // Variable Declaration Rules
+        //         var a ;
+        //         var a ; // Re-declaration allowed with var
+
+        //         let b ;
+        //         // let b = 20; // FIXED: Changed from 'let b' to 'b' to avoid SyntaxError
+        //         b = 20; 
+
+        //         const c = 10;
+        //         const d = 20; 
+                
+        //         innerFunction();
+
+        //         // --- NEW LOGIC: FIND SECOND LARGEST ---
+        //         const num1 = 15, num2 = 42, num3 = 7, num4 = 89;
+                
+        //         function findSecondLargest(n1, n2, n3, n4) {
+        //             let arr = [n1, n2, n3, n4];
+        //             // Sort numerically descending
+        //             arr.sort((x, y) => y - x);
+        //             return arr[1]; // Index 1 is the second highest
+        //         }
+
+        //         const result = findSecondLargest(num1, num2, num3, num4);
+                
+        //         // Displaying the result on the page once the DOM is ready
+        //         window.onload = function() {
+        //             document.getElementById('numbers').innerText = `Numbers: ${num1}, ${num2}, ${num3}, ${num4}`;
+        //             document.getElementById('result').innerText = `Second Largest: ${result}`;
+        //         };
+        //     }
+
+        //     outerFunction();
+        // }
+        {
+    function outerFunction() {
+        // Variable Initializations
+        const num1 = 15, num2 = 42, num3 = 7, num4 = 89;
+
+        let max, secondMax;
+
+        if (num1 > num2) {
+            max = num1; secondMax = num2;
+        } else {
+            max = num2; secondMax = num1;
+        }
+
+        // Check num3
+        if (num3 > max) {
+            secondMax = max;
+            max = num3;
+        } else if (num3 > secondMax) {
+            secondMax = num3;
+        }
+
+        // Check num4
+        if (num4 > max) {
+            secondMax = max;
+            max = num4;
+        } else if (num4 > secondMax) {
+            secondMax = num4;
+        }
+
+        console.log("Second Largest is: " + secondMax);
+
+        window.onload = function() {
+            document.getElementById('numbers').innerText = `Numbers: ${num1}, ${num2}, ${num3}, ${num4}`;
+            document.getElementById('result').innerText = `Second Largest: ${secondMax}`;
+        };
+    }
+    outerFunction();
+    }
+}
+    </script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        h1 {
+            text-align: center;
+            color: #66adeb;
+        }
+        .output-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #eef7ff;
+            border-left: 5px solid #66adeb;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Scope Declaration & Logic</h1>
+        <p>Check the browser console (F12) to see the scope demonstration.</p>
+        
+        <div class="output-box">
+            <p id="numbers"></p>
+            <p><strong id="result"></strong></p>
+        </div>
+    </div>
+</body>
+</html>

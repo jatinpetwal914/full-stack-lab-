@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> valid pass </title>
+<script>
+function validatePassword() {
+    var password = document.getElementById("password").value;
+    var username = document.getElementById("username").value;
+
+    if (password.length < 8) {
+        alert("Password must be at least 8 characters long.");
+        return false;
+    }
+
+    if (!/[A-Z]/.test(password)) {
+        alert("Password must contain at least one uppercase letter.");
+        return false;
+    }
+
+    if (!/[a-z]/.test(password)) {
+        alert("Password must contain at least one lowercase letter.");
+        return false;
+    }
+
+    if (!/[0-9]/.test(password)) {
+        alert("Password must contain at least one digit.");
+        return false;
+    }
+
+    if (!/[@$!%*?&]/.test(password)) {
+        alert("Password must contain at least one special character (@, $, !, %, *, ?, &).");
+        return false;
+    }
+
+    if (password.includes(username)) {
+        alert("Password should not contain the username.");
+        return false;
+    }
+
+    alert("Password is valid!");
+}
+</script>
+</head>
+<body>
+    <h1>Valid Password Checker</h1>
+    <input type="username" id="username" placeholder="enter your username">
+    <input type="password" id="password" placeholder="Enter your password">
+    <button onclick="validatePassword()">Check Password</button>
+</body>
+</html>

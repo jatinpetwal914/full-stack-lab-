@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Mastery: Position & Backgrounds</title>
+    <style>
+        /* Task 9: Different Fonts & Backgrounds */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Task 6: Fixed background image (Parallax style) */
+            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1000');
+            background-attachment: fixed;
+            background-size: cover;
+            color: #333;
+        }
+
+        /* Task 7: Positioned and Repeated Background */
+        .repeat-demo {
+            height: 200px;
+            background-color: white;
+            border: 2px solid #4facfe;
+            margin: 20px;
+            background-image: url('https://cdn-icons-png.flaticon.com/128/606/606397.png'); /* A small icon */
+            background-repeat: repeat-x; /* Repeats horizontally */
+            background-position: center top;
+            background-size: 50px;
+        }
+
+        /* Task 8: Positioning Properties */
+        .container {
+            padding: 50px;
+            background: rgba(255, 255, 255, 0.9);
+            min-height: 2000px; /* Force scrolling to show Fixed/Sticky */
+        }
+
+        /* Static (Default) */
+        .pos-static {
+            position: static;
+            border: 2px solid gray;
+            padding: 10px;
+        }
+
+        /* Relative (Moves from its original spot) */
+        .pos-relative {
+            position: relative;
+            top: 20px;
+            left: 30px;
+            background: #ffeaa7;
+            padding: 10px;
+        }
+
+        /* Absolute (Relative to the nearest positioned parent) */
+        .parent-box {
+            position: relative;
+            height: 150px;
+            background: #dfe6e9;
+            margin-top: 50px;
+        }
+        .pos-absolute {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: #ff7675;
+            color: white;
+            padding: 5px;
+        }
+
+        /* Fixed (Stays in viewport) */
+        .pos-fixed {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: #6c5ce7;
+            color: white;
+            padding: 15px;
+            border-radius: 50px;
+            z-index: 1000; /* Task 9.vi: Layers */
+        }
+
+        /* Sticky (Sticks when it hits the top) */
+        .pos-sticky {
+            position: sticky;
+            top: 0;
+            background: #00b894;
+            color: white;
+            padding: 20px;
+            font-weight: bold;
+        }
+
+        /* Task 9.iv & 9.v: Custom Cursors for Links */
+        a {
+            color: #d63031;
+            text-decoration: none;
+            cursor: help; /* Custom cursor */
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        a:hover { color: blue; cursor: crosshair; }
+        a:active { color: orange; }
+    </style>
+</head>
+<body>
+
+    <div class="pos-fixed">Fixed Navigation</div>
+
+    <div class="container">
+        <div class="pos-sticky">I am STICKY! Scroll down to see me stay at the top.</div>
+
+        <h2>1. Background Repeat (Horizontal)</h2>
+        <div class="repeat-demo"></div>
+
+        <h2>2. Positioning Demo</h2>
+        
+        <div class="pos-static">
+            <strong>Static:</strong> This is the default flow.
+        </div>
+
+        <div class="pos-relative">
+            <strong>Relative:</strong> I am moved 20px down and 30px left from my normal spot.
+        </div>
+
+        <div class="parent-box">
+            Parent Box (Position: Relative)
+            <div class="pos-absolute">
+                <strong>Absolute:</strong> Stuck to the bottom-right of my parent.
+            </div>
+        </div>
+
+        <p style="margin-top:100px;">
+            <a href="#">Hover over this link</a> to see a custom <code>crosshair</code> cursor!
+        </p>
+
+        <h2>3. Layers (Z-Index)</h2>
+        <p>The purple "Fixed" button stays on top because it has a higher <code>z-index</code>.</p>
+    </div>
+
+</body>
+</html>

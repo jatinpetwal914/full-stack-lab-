@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+<head>
+    <title> form</title>
+</head>
+<body>
+    <legend>basic information</legend>
+    <form style="background-color: rgb(175, 207, 242);"> 
+        <fieldset>
+        <label>Full name </label> <input type="text"><br>
+        <label>birth date</label> <input type="date"><br>
+        <label >Gender </label>   <label > male </label> <input type="radio" name="gender" > 
+                                  <label > female </label> <input type="radio" name="gender" ><br>
+        <label>address</label>    <input type="address"><br>
+        <label>Phone number</label>   <input type="text"><br>
+        <label>age</label>  <input type="range"><br>
+        </fieldset>
+    </form>
+
+    <legend>extra information</legend>
+    <form style="background-color: rgb(178, 200, 221);"> 
+        <fieldset >
+        <label >intrests  </label>  <label > books </label> <input type="radio" name="inrest"> 
+                                    <label > Movies  </label> <input type="radio"  name="inrest">
+                                    <label > videogames  </label> <input type="radio"  name="inrest"> <br> 
+        <label>Favourite colour</label>  <input type="color"><br><br>
+
+        <label for="obj"> Carrer objective </label>
+        <textarea id ="obj" placeholder="enter the carrer objective"> </textarea>
+        <br><br >
+        city:
+        <select id="city" >
+            <option value="city"> uk </option>
+            <option value="city"> up </option>
+            <option value="city"> mp </option>
+            <option value="city"> ap </option>
+        </select>
+         <input type="submit">    <input type="reset"> 
+        </fieldset>
+    </form>
+</body>
+</html>

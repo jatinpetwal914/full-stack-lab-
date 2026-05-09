@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Links Effect and Layouts</title>
+    <style> 
+        /* General Body Cleanup */
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        /* Fixed Margin syntax and added flex centering */
+        .box {
+            width: 280px;
+            height: 280px;
+            margin: 20px 0; 
+            background-color: aquamarine;
+            box-shadow: 5px 5px 15px rgba(154, 90, 214, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+        .text {
+            font-size: 24px;
+            color: black;
+            text-shadow: 2px 2px 4px rgba(0, 0, 255, 0.2); /* Softened the shadow */
+        }
+
+        /* Link States Refined */
+        a:link, a:visited {
+            background-color: #e0f2fe;
+            color: rgb(231, 120, 120);
+            padding: 5px 10px;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: all 0.4s ease; 
+            display: inline-block;
+        }
+
+        a:hover {
+            text-decoration: underline;
+            color: white;
+            background-color: rgb(122, 122, 219);
+            transform: translateY(-2px); 
+        }
+
+        a:active {
+            color: navy;
+            transform: translateY(0);
+        }
+
+        /* Fixed the overlapping shadow */
+        p.shadow-text {
+            text-shadow: 2px 2px 5px rgba(255, 0, 0, 0.3);
+        }
+
+        /* New Class for Rounded Corners */
+        .rounded-corner {
+            background-color: lightcoral;
+            padding: 20px;
+            width: fit-content;
+            border-radius: 25px; 
+            margin: 20px 0;
+        }
+
+        /* Column Layout */
+        .newspaper {
+            background-color: #f0ffff;
+            column-count: 3; 
+            column-gap: 30px;
+            column-rule: 1px solid #ccc; 
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">Box with Shadow</div>
+    
+    <p class="text">Text with Shadow</p>
+
+    <h1>
+        <a href="https://stdhub.site" target="_blank">STUDENT HUB</a>
+    </h1>
+
+    <p class="shadow-text">Graphic Era Hill University</p>
+
+    <div class="rounded-corner">Box with Rounded Corners</div>
+
+    <div class="newspaper">
+        <p>The lack of study is one of those things that pops the mind. Focusing on consistent growth leads to better results over time. Exploring CSS layouts helps in building beautiful websites.</p>
+        <p>This column layout automatically flows your text from one section to the next, just like a real newspaper article!</p>
+    </div>
+
+</body>
+</html>

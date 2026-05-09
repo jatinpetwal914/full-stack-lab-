@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STDHUB | Web Bucket Zones</title>
+    <style>
+        :root {
+            --bg-dark: #0f0a1e;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --accent-purple: #c03afe;
+            --accent-pink: #f0529c;
+            --text-main: #ffffff;
+            --text-dim: #b3b3b3;
+            --font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-family);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header-section h1 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #ffffff, #c03afe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .search-container {
+            margin-bottom: 40px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        #zoneSearch {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05);
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        #zoneSearch:focus {
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 10px rgba(192, 58, 254, 0.3);
+        }
+
+        /* The Grid */
+        .bucket-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        /* Zone Cards */
+        .zone-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .zone-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-purple);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        .zone-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .zone-card h3 {
+            margin: 10px 0;
+            font-size: 1.4rem;
+        }
+
+        .zone-card p {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .btn-join {
+            margin-top: 20px;
+            padding: 10px 25px;
+            border-radius: 20px;
+            border: none;
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-pink));
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-join:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-section">
+        <p style="color: var(--accent-pink); font-weight: bold; letter-spacing: 1px;">WEB BUCKET</p>
+        <h1>Find Your Zone</h1>
+        <p style="color: var(--text-dim);">Connect with peers in specialized trays designed for your niche.</p>
+    </div>
+
+    <div class="search-container">
+        <input type="text" id="zoneSearch" placeholder="Search for a zone (e.g., Coding, Gaming)..." onkeyup="filterZones()">
+    </div>
+
+    <div class="bucket-grid" id="bucketGrid">
+        <div class="zone-card" data-name="editors">
+            <span class="zone-icon">🎬</span>
+            <h3>Editors Tray</h3>
+            <p>Collaborate on video cuts, color grading, and share assets.</p>
+            <button class="btn-join">Enter Zone</button>
+        </div>
+
+        <div class="zone-card" data-name="animation">
+            <span class="zone-icon">✨</span>
+            <h3>Animation Tray</h3>
+            <p>Motion graphics, 2D/3D workflows, and rendering tips.</p>
+            <button class="btn-join">Enter Zone</button>
+        </div>
+
+        <div class="zone-card" data-name="coding buddy">
+            <span class="zone-icon">💻</span>
+            <h3>Coding Buddy</h3>
+            <p>Pair programming, bug squashing, and code reviews.</p>
+            <button class="btn-join">Enter Zone</button>
+        </div>
+
+        <div class="zone-card" data-name="sketch buddy">
+            <span class="zone-icon">🎨</span>
+            <h3>Sketch Buddy</h3>
+            <p>For digital artists and illustrators to share canvases.</p>
+            <button class="btn-join">Enter Zone</button>
+        </div>
+
+        <div class="zone-card" data-name="study partner">
+            <span class="zone-icon">📚</span>
+            <h3>Study Partner</h3>
+            <p>Focus sessions and resource sharing for exams.</p>
+            <button class="btn-join">Enter Zone</button>
+        </div>
+
+        <div class="zone-card" data-name="gaming buddy">
+            <span class="zone-icon">🎮</span>
+            <h3>Gaming Buddy</h3>
+            <p>Find your squad for casual or competitive play.</p>
+            <button class="btn-join">Enter Zone</button>
+        </div>
+    </div>
+
+    <script>
+        function filterZones() {
+            const input = document.getElementById('zoneSearch').value.toLowerCase();
+            const cards = document.getElementsByClassName('zone-card');
+
+            for (let i = 0; i < cards.length; i++) {
+                const name = cards[i].getAttribute('data-name');
+                if (name.includes(input)) {
+                    cards[i].style.display = "block";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>

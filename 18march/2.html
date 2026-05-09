@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>car showroom</title>
+
+</head>
+
+<script>
+    function submitSurvey() {
+        const city = document.getElementById('city').value;
+        const car = document.getElementById('cars').value;
+
+        if (city === "Delhi") {
+            if (car === "volvo") {
+                document.getElementById('d1').innerText = parseInt(document.getElementById('d1').innerText) + 1;
+            }
+        } else if (city === "Mumbai") {
+            if (car === "volvo") {
+                document.getElementById('d1').innerText = parseInt(document.getElementById('d1').innerText) + 1;
+            }
+        }
+    }
+</script>
+<body>
+    <h1>Car Survey</h1><br>
+    <h3>Choose your city:</h3>
+    <select id="city">
+        <option value ="Delhi">Delhi</option>
+        <option value ="Mumbai">Mumbai</option>
+    </select>    <br>
+    <h3>Choose your car:</h3>
+    <select id="cars">
+        <option value="Maruti K10">Volvo</option>
+        <option value="Lamborgini">Saab</option>
+        <option value="mercedes">mercedes</option>
+        <option value="kidnaping van">kidnaping van</option>
+      </select>
+    <input type="submit" value="Submit" onclick="submitSurvey()">
+
+    <h1>Survey Results</h1>
+    <i>Table</i>
+    <table border="1" cellpadding="5" id="results table">
+        <tr>
+            <th>City</th>
+            <th>Maruti K10</th>
+            <th>Lamborgini</th>
+            <th>volvo</th>
+            <th>kidnaping van</th>
+        </tr>
+        <tr>
+        <th id="Uttarakhand">Uttarakhand</th>
+        <th id="d1">0</th>
+          <th id="d1">0</th>
+          <th id="d1">0</th>
+          <th id="d1">0</th>
+        </tr>
+
+        <tr>
+          <th id="Mumbai">Mumbai</th>
+          <th id="d1">0</th>
+          <th id="d1">0</th>
+          <th id="d1">0</th>
+          <th id="d1">0</th>
+        </tr>
+
+        <tr>
+          <th id="Hariyana">Delhi</th>
+          <th id="d1">0</th>
+          <th id="d1">0</th>
+          <th id="d1">0</th>
+          <th id="d1">0</th>
+        </tr>
+
+        <tr>
+          <th id="goa">Mumbai</th>
+          <th id="d1">0</th>
+          <th id="d1">0</th>
+          <th id="d1">0</th>
+          <th id="d1">0</th>
+        </tr>
+
+    </table>
+
+</body>
+</html>
